@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUB AI</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #0b1020;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 20px;
+  background: #151d32;
+  border-bottom: 1px solid #29344c;
+}
+
+h1 { margin: 0; color: #67e8f9; }
+
+header small { color: #a5b4fc; }
+
+main {
+  padding: 18px;
+  max-width: 700px;
+  margin: auto;
+}
+
+select, textarea, button {
+  width: 100%;
+  padding: 13px;
+  border-radius: 10px;
+  border: 1px solid #35415b;
+  background: #19243a;
+  color: white;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+button {
+  background: #087fbd;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active { opacity: 0.8; }
+
+#status {
+  color: #facc15;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+#chat {
+  height: 48vh;
+  min-height: 250px;
+  overflow-y: auto;
+  background: #131c30;
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: 15px;
+}
+
+.message {
+  padding: 12px;
+  background: #25334c;
+  border-radius: 10px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.user { background: #075985; }
+
+small { color: #a5b4fc; }
+
+.model-label {
+  color: #67e8f9;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🤖 HUB AI</h1>
+  <small>All-in-one AI platform</small>
+  <div id="status">● Demo mode — No AI connected</div>
+</header>
+
+<main>
+
+  <h3>Choose your AI model</h3>
+
+  <select id="model">
+    <optgroup label="HUB AI">
+      <option value="demo">HUB AI Demo</option>
+    </optgroup>
+
+    <optgroup label="OpenAI">
+      <option value="gpt">GPT</option>
+    </optgroup>
+
+    <optgroup label="Anthropic">
+      <option value="claude">Claude</option>
+    </optgroup>
+
+    <optgroup label="Google">
+      <option value="gemini">Gemini</option>
+    </optgroup>
+
+    <optgroup label="Other models">
+      <option value="deepseek">DeepSeek</option>
+      <option value="llama">Llama</option>
+    </optgroup>
+  </select>
+
+  <div class="model-label" id="selected">
+    Selected: HUB AI Demo
+  </div>
+
+  <div id="chat">
+    <div class="message">
+      Hello! I'm HUB AI. How can I help?
+    </div>
+  </div>
+
+  <textarea id="input" rows="3"
+    placeholder="Message HUB AI..."></textarea>
+
+  <button id="send">Send 🚀</button>
+  <button id="clear" style="background:#374151">
+    Clear Chat
+  </button>
+
+</main>
+
+<script>
+
+const model = document.getElementById("model");
+const input = document.getElementById("input");
+const chat = document.getElementById("chat");
+const status = document.getElementById("status");
+const selected = document.getElementById("selected");
+
+const names = {
+  demo: "HUB AI Demo",
+  gpt: "OpenAI GPT",
+  claude: "Anthropic Claude",
+  gemini: "Google Gemini",
+  deepseek: "DeepSeek",
+  llama: "Llama"
+};
+
+model.addEventListener("change", () => {
+  selected.textContent =
+    "Selected: " + names[model.value];
+});
+
+function addMessage(text, isUser = false) {
+  const message = document.createElement("div");
+
+  message.className = isUser
+    ? "message user"
+    : "message";
+
+  message.textContent = text;
+  chat.appendChild(message);
+
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function sendMessage() {
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  addMessage(message, true);
+
+  const selectedModel = model.value;
+
+  if (selectedModel === "demo") {
+    addMessage(
+      "Hello! HUB AI Demo received your message. Real AI connections are coming soon!"
+    );
+  } else {
+    addMessage(
+      names[selectedModel] +
+      " is selected, but it isn't connected yet. We'll connect its API in a future step."
+    );
+  }
+
+  input.value = "";
+  status.textContent = "● Demo mode — No AI connected";
+}
+
+document.getElementById("send")
+  .addEventListener("click", sendMessage);
+
+document.getElementById("clear")
+  .addEventListener("click", () => {
+    chat.innerHTML = "";
+    addMessage("Chat cleared. Welcome back to HUB AI!");
+  });
+
+input.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
+});
+
+</script>
+
+</body>
+</html>
